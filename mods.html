@@ -1,0 +1,1356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101216">
+
+<title>RileyMods — Mod Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --bg:#101216;
+    --surface:#181b22;
+    --surface2:#20242d;
+    --surface3:#262b35;
+    --border:rgba(255,255,255,.085);
+    --text:#f4f5f8;
+    --muted:#9299a8;
+    --green:#8aebca;
+    --blue:#9aaaff;
+    --purple:#c3a1ff;
+    --radius:17px;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:Inter,sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    background:
+        radial-gradient(ellipse at 10% 0%,rgba(100,120,145,.15),transparent 38%),
+        radial-gradient(ellipse at 90% 25%,rgba(105,105,155,.10),transparent 35%),
+        linear-gradient(135deg,#111419,#171a21 50%,#101318);
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background-image:
+        radial-gradient(rgba(255,255,255,.11) .7px,transparent .7px);
+    background-size:25px 25px;
+    opacity:.18;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    right:-250px;
+    bottom:-250px;
+    background:radial-gradient(circle,rgba(129,148,190,.09),transparent 70%);
+    pointer-events:none;
+    z-index:-1;
+}
+
+button,input {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+i[data-lucide] {
+    width:18px;
+    height:18px;
+    display:inline-block;
+    flex-shrink:0;
+    vertical-align:middle;
+    stroke-width:1.8;
+}
+
+nav {
+    height:76px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(17,20,25,.83);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    border-bottom:1px solid var(--border);
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:-.8px;
+}
+
+.brand-symbol {
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    color:var(--green);
+    background:linear-gradient(145deg,#303a43,#1b252b);
+    border:1px solid rgba(138,235,202,.2);
+    box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+
+.brand-symbol i {
+    width:21px;
+    height:21px;
+}
+
+.brand-name {
+    background:linear-gradient(110deg,#fff 10%,#a8e8d3 55%,#9aabff);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.nav-right {
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.6px;
+}
+
+.nav-dot {
+    width:7px;
+    height:7px;
+    background:var(--green);
+    border-radius:50%;
+    box-shadow:0 0 12px var(--green);
+}
+
+main {
+    width:min(1100px,100%);
+    margin:auto;
+    padding:60px 25px 100px;
+}
+
+.page {
+    animation:pageEnter .45s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes pageEnter {
+    from {opacity:0;transform:translateY(15px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-5px)}
+}
+
+@keyframes glow {
+    0%,100% {opacity:.45}
+    50% {opacity:.9}
+}
+
+@keyframes shine {
+    from {background-position:200% center}
+    to {background-position:-200% center}
+}
+
+.heading {
+    margin-bottom:33px;
+}
+
+.eyebrow {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2.5px;
+    margin-bottom:17px;
+}
+
+.eyebrow i {
+    width:15px;
+}
+
+.heading h1 {
+    font-size:clamp(36px,6vw,53px);
+    font-weight:900;
+    letter-spacing:-2.8px;
+    line-height:1.1;
+    margin-bottom:14px;
+}
+
+.gradient-text {
+    background:linear-gradient(105deg,#fff 0%,#a8ead5 40%,#a5b2ff 75%,#d0b0ff 100%);
+    background-size:200% auto;
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shine 8s linear infinite;
+}
+
+.heading p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    max-width:570px;
+}
+
+.search {
+    position:relative;
+    margin-bottom:38px;
+}
+
+.search input {
+    width:100%;
+    height:58px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:linear-gradient(145deg,#1c2028,#15191f);
+    color:white;
+    outline:none;
+    padding:0 50px;
+    font-size:13px;
+    transition:.3s;
+    box-shadow:0 8px 25px rgba(0,0,0,.13);
+}
+
+.search input:focus {
+    border-color:rgba(138,235,202,.55);
+    box-shadow:0 0 0 4px rgba(138,235,202,.07);
+    background:#20252e;
+}
+
+.search-icon {
+    position:absolute;
+    left:19px;
+    top:20px;
+    color:var(--muted);
+    pointer-events:none;
+}
+
+.search-clear {
+    position:absolute;
+    right:15px;
+    top:15px;
+    width:29px;
+    height:29px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    border-radius:8px;
+    background:var(--surface3);
+    color:var(--muted);
+}
+
+.search-clear.show {
+    display:flex;
+}
+
+.section-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:19px;
+}
+
+.section-title {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    font-weight:800;
+}
+
+.section-title i {
+    color:var(--green);
+}
+
+.count {
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* CARDS */
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+    gap:17px;
+}
+
+.card {
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(145deg,rgba(255,255,255,.035),transparent 55%),
+        linear-gradient(145deg,#20242c,#171b22);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:21px;
+    cursor:pointer;
+    transition:
+        transform .3s cubic-bezier(.2,.8,.2,1),
+        border-color .3s,
+        box-shadow .3s,
+        background .3s;
+    animation:pageEnter .45s both;
+}
+
+.card::before {
+    content:"";
+    position:absolute;
+    width:160px;
+    height:160px;
+    right:-90px;
+    top:-100px;
+    background:radial-gradient(circle,rgba(138,235,202,.12),transparent 70%);
+    transition:.4s;
+}
+
+.card:hover {
+    transform:translateY(-6px);
+    border-color:rgba(138,235,202,.38);
+    box-shadow:0 18px 40px rgba(0,0,0,.24);
+}
+
+.card:hover::before {
+    transform:scale(1.7);
+}
+
+.card-top {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:24px;
+    position:relative;
+}
+
+.app-icon {
+    width:62px;
+    height:62px;
+    border-radius:17px;
+    overflow:hidden;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(145deg,#303640,#1c222b);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 7px 18px rgba(0,0,0,.23);
+}
+
+.app-icon img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.app-title {
+    min-width:0;
+}
+
+.app-name {
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-.4px;
+    margin-bottom:7px;
+}
+
+.app-version {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.card-bottom {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+}
+
+.tag {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 10px;
+    border-radius:7px;
+    color:var(--green);
+    background:rgba(138,235,202,.08);
+    border:1px solid rgba(138,235,202,.12);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.7px;
+}
+
+.tag i {
+    width:13px;
+    height:13px;
+}
+
+.card-arrow {
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:rgba(255,255,255,.045);
+    color:var(--muted);
+    transition:.25s;
+}
+
+.card:hover .card-arrow {
+    background:var(--green);
+    color:#111820;
+    transform:translate(3px,-3px);
+}
+
+.empty {
+    display:none;
+    text-align:center;
+    padding:70px 15px;
+    color:var(--muted);
+    animation:pageEnter .3s;
+}
+
+.empty i {
+    width:34px;
+    height:34px;
+    margin-bottom:15px;
+}
+
+.empty p {
+    font-size:13px;
+}
+
+.back {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    padding:12px 16px;
+    background:linear-gradient(145deg,#242a33,#191e26);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:35px;
+    transition:.25s;
+}
+
+.back:hover {
+    color:var(--green);
+    border-color:rgba(138,235,202,.4);
+    transform:translateX(-4px);
+}
+
+.detail-top {
+    display:flex;
+    align-items:center;
+    gap:21px;
+    margin-bottom:34px;
+    animation:pageEnter .4s;
+}
+
+.detail-top .app-icon {
+    width:94px;
+    height:94px;
+    border-radius:23px;
+}
+
+.detail-top h1 {
+    font-size:clamp(25px,5vw,34px);
+    font-weight:900;
+    letter-spacing:-1.4px;
+    margin-bottom:9px;
+}
+
+.detail-top p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.detail-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:13px;
+}
+
+.panel {
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:
+        linear-gradient(145deg,rgba(255,255,255,.025),transparent 70%),
+        linear-gradient(145deg,#1e222a,#171b22);
+    margin-bottom:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    animation:pageEnter .5s both;
+}
+
+.panel-heading {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:20px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+    font-weight:800;
+}
+
+.panel-heading i {
+    color:var(--green);
+}
+
+.info-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:18px 20px;
+    border-bottom:1px solid rgba(255,255,255,.045);
+    font-size:12px;
+    transition:background .2s;
+}
+
+.info-row:hover {
+    background:rgba(255,255,255,.025);
+}
+
+.info-row:last-child {
+    border-bottom:0;
+}
+
+.info-row span:first-child {
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.info-row span:first-child i {
+    width:15px;
+    height:15px;
+}
+
+.info-row span:last-child {
+    font-weight:700;
+    text-align:right;
+    color:#e7eaf0;
+}
+
+.architectures {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+    padding:19px;
+}
+
+.arch-option {
+    position:relative;
+    overflow:hidden;
+    padding:19px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,#20252e,#171b22);
+    color:var(--text);
+    text-align:left;
+    transition:.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.arch-option:hover {
+    transform:translateY(-3px);
+    border-color:rgba(138,235,202,.35);
+}
+
+.arch-option.active {
+    border-color:rgba(138,235,202,.8);
+    background:
+        linear-gradient(145deg,rgba(138,235,202,.13),rgba(138,235,202,.025)),
+        #1b2227;
+    box-shadow:0 0 25px rgba(138,235,202,.07);
+}
+
+.arch-option .arch-icon {
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    color:var(--muted);
+    background:rgba(255,255,255,.055);
+    margin-bottom:17px;
+    transition:.25s;
+}
+
+.arch-option.active .arch-icon {
+    background:rgba(138,235,202,.15);
+    color:var(--green);
+}
+
+.arch-option .arch-icon i {
+    width:20px;
+    height:20px;
+}
+
+.arch-option strong {
+    display:block;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.arch-option small {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.arch-check {
+    position:absolute;
+    right:14px;
+    top:14px;
+    width:23px;
+    height:23px;
+    display:grid;
+    place-items:center;
+    color:var(--green);
+    opacity:0;
+    transform:scale(.6);
+    transition:.2s;
+}
+
+.arch-check i {
+    width:17px;
+    height:17px;
+}
+
+.arch-option.active .arch-check {
+    opacity:1;
+    transform:scale(1);
+}
+
+.download-content {
+    padding:21px;
+    border-top:1px solid var(--border);
+}
+
+.download-info {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:19px;
+}
+
+.download-info-icon {
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    color:var(--green);
+    border-radius:11px;
+    background:rgba(138,235,202,.09);
+}
+
+.download-info-icon i {
+    width:21px;
+    height:21px;
+}
+
+.download-info h3 {
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.download-info p {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.download-btn {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:11px;
+    width:100%;
+    height:52px;
+    text-decoration:none;
+    color:#101b18;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.4px;
+    border-radius:11px;
+    background:linear-gradient(110deg,#9af0d1,#83d9d8 50%,#a7baff);
+    background-size:200% auto;
+    box-shadow:0 7px 22px rgba(138,235,202,.12);
+    transition:.3s;
+}
+
+.download-btn:hover {
+    background-position:right center;
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(138,235,202,.2);
+}
+
+.download-btn:active {
+    transform:scale(.98);
+}
+
+.download-btn i {
+    width:18px;
+    height:18px;
+}
+
+.download-btn.disabled {
+    opacity:.4;
+    pointer-events:none;
+    filter:grayscale(1);
+}
+
+.notice {
+    display:flex;
+    align-items:flex-start;
+    gap:11px;
+    padding:14px;
+    margin-top:15px;
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.04);
+    border-radius:10px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.8;
+}
+
+.notice i {
+    color:var(--green);
+    width:16px;
+    height:16px;
+}
+
+footer {
+    border-top:1px solid var(--border);
+    padding:27px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:.4px;
+}
+
+footer i {
+    color:var(--green);
+    width:14px;
+    height:14px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        height:66px;
+        padding:0 18px;
+    }
+
+    .nav-right {
+        font-size:8px;
+        letter-spacing:1px;
+    }
+
+    main {
+        padding:42px 17px 75px;
+    }
+
+    .heading h1 {
+        font-size:39px;
+    }
+
+    .grid {
+        grid-template-columns:1fr;
+    }
+
+    .detail-top .app-icon {
+        width:77px;
+        height:77px;
+    }
+
+    .architectures {
+        gap:9px;
+        padding:13px;
+    }
+
+    .arch-option {
+        padding:14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">
+        <div class="brand-symbol">
+            <i data-lucide="layers"></i>
+        </div>
+        <span class="brand-name">RileyMods.</span>
+    </div>
+
+    <div class="nav-right">
+        <span class="nav-dot"></span>
+        MOD LIBRARY
+    </div>
+</nav>
+
+<main>
+
+<section class="page" id="catalog">
+
+    <div class="heading">
+        <div class="eyebrow">
+            <i data-lucide="command"></i>
+            APPLICATION DIRECTORY
+        </div>
+
+        <h1>
+            Explore <span class="gradient-text">Mods.</span>
+        </h1>
+
+        <p>
+            Browse the application collection, view technical
+            information and choose your preferred architecture.
+        </p>
+    </div>
+
+    <div class="search">
+        <i class="search-icon" data-lucide="search"></i>
+
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Search applications..."
+            autocomplete="off"
+        >
+
+        <button
+            class="search-clear"
+            id="searchClear"
+            aria-label="Clear search"
+            onclick="clearSearch()"
+        >
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <div class="section-header">
+        <div class="section-title">
+            <i data-lucide="grid-2x2"></i>
+            Available applications
+        </div>
+
+        <span class="count" id="count">0 applications</span>
+    </div>
+
+    <div class="grid" id="modsGrid"></div>
+
+    <div class="empty" id="empty">
+        <i data-lucide="search-x"></i>
+        <p>No applications found.</p>
+    </div>
+
+</section>
+
+<section class="page" id="details" style="display:none">
+
+    <button class="back" onclick="goBack()">
+        <i data-lucide="arrow-left"></i>
+        Back to Mods
+    </button>
+
+    <div class="detail-top">
+
+        <div class="app-icon" id="detailIcon"></div>
+
+        <div>
+            <h1 id="detailName" class="gradient-text"></h1>
+            <p id="detailVersion"></p>
+
+            <div class="detail-tags">
+                <span class="tag">
+                    <i data-lucide="smartphone"></i>
+                    ANDROID
+                </span>
+
+                <span class="tag">
+                    <i data-lucide="package"></i>
+                    APK
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <i data-lucide="info"></i>
+            Application Information
+        </div>
+
+        <div class="info-row">
+            <span><i data-lucide="tag"></i> Version</span>
+            <span id="versionInfo"></span>
+        </div>
+
+        <div class="info-row">
+            <span><i data-lucide="smartphone"></i> Platform</span>
+            <span id="platformInfo"></span>
+        </div>
+
+        <div class="info-row">
+            <span><i data-lucide="arrow-down-to-line"></i> Minimum Android</span>
+            <span id="minInfo"></span>
+        </div>
+
+        <div class="info-row">
+            <span><i data-lucide="arrow-up-to-line"></i> Maximum Android</span>
+            <span id="maxInfo"></span>
+        </div>
+
+        <div class="info-row">
+            <span><i data-lucide="cpu"></i> Architectures</span>
+            <span>ARM64 / ARM32</span>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <i data-lucide="cpu"></i>
+            Choose Architecture
+        </div>
+
+        <div class="architectures">
+
+            <button
+                class="arch-option active"
+                id="arm64"
+                onclick="selectArchitecture('arm64')"
+            >
+                <span class="arch-check">
+                    <i data-lucide="check-circle-2"></i>
+                </span>
+
+                <div class="arch-icon">
+                    <i data-lucide="cpu"></i>
+                </div>
+
+                <strong>ARM64</strong>
+                <small>64-bit architecture</small>
+            </button>
+
+            <button
+                class="arch-option"
+                id="arm32"
+                onclick="selectArchitecture('arm32')"
+            >
+                <span class="arch-check">
+                    <i data-lucide="check-circle-2"></i>
+                </span>
+
+                <div class="arch-icon">
+                    <i data-lucide="cpu"></i>
+                </div>
+
+                <strong>ARM32</strong>
+                <small>32-bit architecture</small>
+            </button>
+
+        </div>
+
+        <div class="download-content">
+
+            <div class="download-info">
+
+                <div class="download-info-icon">
+                    <i data-lucide="download-cloud"></i>
+                </div>
+
+                <div>
+                    <h3 id="downloadTitle">ARM64 Download</h3>
+                    <p id="downloadDescription">
+                        64-bit Android package
+                    </p>
+                </div>
+
+            </div>
+
+            <a
+                class="download-btn"
+                id="downloadButton"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i data-lucide="download"></i>
+                <span id="downloadText">Download ARM64 APK</span>
+            </a>
+
+            <div class="notice">
+                <i data-lucide="shield-check"></i>
+                <span>
+                    Downloads are hosted externally on MediaFire.
+                    Verify the source and APK integrity before installing.
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <i data-lucide="layers"></i>
+    RileyMods · Application Library
+</footer>
+
+
+<script>
+const mods = [
+
+    {
+        id: "1.1.1.1",
+
+        name: "1.1.1.1",
+
+        version: "6.38.12",
+
+        icon: "https://play-lh.googleusercontent.com/PDwXxcvulfxi2bH4UjcMGJ7i0CQ7_QNypYohkhhg02zE7FdNTNRyF21-ikrLM5kyvcmNxtr77Va-7sS3NLbpNg=w240-h480",
+
+        fallback: "cloud",
+
+        platform: "Android (APK)",
+
+        minAndroid: "Android 7",
+
+        maxAndroid: "Android 16",
+
+        downloads: {
+
+            arm64: "https://www.mediafire.com/file/ti4ovn9z3az37vp/1.1.1.1_6.38.12_MOD_ARM64.apk/file",
+
+            arm32: "https://www.mediafire.com/file/wq1bwci82c2d9io/1.1.1.1_6.38.12_MOD_ARM32.apk/file"
+
+        }
+    }
+
+];
+
+const catalog = document.getElementById("catalog");
+const details = document.getElementById("details");
+const grid = document.getElementById("modsGrid");
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+
+let currentMod = null;
+let selectedArchitecture = "arm64";
+
+function refreshIcons() {
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+}
+
+function appIcon(mod) {
+
+    const container = document.createElement("div");
+    container.className = "app-icon";
+
+    if (mod.icon) {
+
+        const img = document.createElement("img");
+
+        img.src = mod.icon;
+        img.alt = mod.name + " icon";
+        img.loading = "lazy";
+
+        img.onerror = () => {
+
+            container.innerHTML =
+                `<i data-lucide="${mod.fallback || "package"}"></i>`;
+
+            refreshIcons();
+
+        };
+
+        container.appendChild(img);
+
+    } else {
+
+        container.innerHTML =
+            `<i data-lucide="${mod.fallback || "package"}"></i>`;
+
+    }
+
+    return container;
+
+}
+
+function renderMods(query = "") {
+
+    grid.innerHTML = "";
+
+    const filtered = mods.filter(mod => {
+
+        const text = (
+            mod.name + " " +
+            mod.version + " " +
+            mod.platform
+        ).toLowerCase();
+
+        return text.includes(query.toLowerCase());
+
+    });
+
+    document.getElementById("count").textContent =
+        filtered.length + " application" +
+        (filtered.length === 1 ? "" : "s");
+
+    document.getElementById("empty").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach((mod, index) => {
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        card.style.animationDelay = `${index * 65}ms`;
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        top.appendChild(appIcon(mod));
+
+        const title = document.createElement("div");
+        title.className = "app-title";
+
+        const name = document.createElement("div");
+        name.className = "app-name";
+        name.textContent = mod.name;
+
+        const version = document.createElement("div");
+        version.className = "app-version";
+        version.textContent = "Version " + mod.version;
+
+        title.append(name, version);
+        top.appendChild(title);
+
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.innerHTML =
+            '<i data-lucide="smartphone"></i> ANDROID APK';
+
+        const arrow = document.createElement("span");
+        arrow.className = "card-arrow";
+        arrow.innerHTML = '<i data-lucide="arrow-up-right"></i>';
+
+        bottom.append(tag, arrow);
+        card.append(top, bottom);
+
+        card.addEventListener("click", () => openMod(mod.id));
+
+        grid.appendChild(card);
+
+    });
+
+    refreshIcons();
+
+}
+
+function openMod(id) {
+
+    const mod = mods.find(item => item.id === id);
+
+    if (!mod) return;
+
+    currentMod = mod;
+
+    const iconContainer = appIcon(mod);
+
+    const detailIcon = document.getElementById("detailIcon");
+
+    detailIcon.innerHTML = "";
+    detailIcon.appendChild(iconContainer.firstElementChild);
+
+    document.getElementById("detailName").textContent = mod.name;
+
+    document.getElementById("detailVersion").textContent =
+        "Version " + mod.version;
+
+    document.getElementById("versionInfo").textContent = mod.version;
+
+    document.getElementById("platformInfo").textContent = mod.platform;
+
+    document.getElementById("minInfo").textContent = mod.minAndroid;
+
+    document.getElementById("maxInfo").textContent = mod.maxAndroid;
+
+    catalog.style.display = "none";
+    details.style.display = "block";
+
+    details.classList.remove("page");
+    void details.offsetWidth;
+    details.classList.add("page");
+
+    selectArchitecture("arm64");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    refreshIcons();
+
+}
+
+function selectArchitecture(architecture) {
+
+    if (!currentMod) return;
+
+    selectedArchitecture = architecture;
+
+    const is64 = architecture === "arm64";
+
+    document.getElementById("arm64")
+        .classList.toggle("active", is64);
+
+    document.getElementById("arm32")
+        .classList.toggle("active", !is64);
+
+    const url = currentMod.downloads[architecture];
+
+    document.getElementById("downloadTitle").textContent =
+        is64 ? "ARM64 Download" : "ARM32 Download";
+
+    document.getElementById("downloadDescription").textContent =
+        is64
+            ? "64-bit Android package · ARM64"
+            : "32-bit Android package · ARM32";
+
+    const button = document.getElementById("downloadButton");
+
+    button.href = url || "#";
+
+    button.classList.toggle("disabled", !url);
+
+    document.getElementById("downloadText").textContent =
+        url
+            ? `Download ${architecture.toUpperCase()} APK`
+            : "Download unavailable";
+
+    refreshIcons();
+
+}
+
+function goBack() {
+
+    details.style.display = "none";
+    catalog.style.display = "block";
+
+    catalog.classList.remove("page");
+    void catalog.offsetWidth;
+    catalog.classList.add("page");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+searchInput.addEventListener("input", event => {
+
+    renderMods(event.target.value);
+
+    searchClear.classList.toggle(
+        "show",
+        event.target.value.length > 0
+    );
+
+});
+
+function clearSearch() {
+
+    searchInput.value = "";
+
+    renderMods();
+
+    searchClear.classList.remove("show");
+
+    searchInput.focus();
+
+}
+
+renderMods();
+
+refreshIcons();
+
+</script>
+
+</body>
+</html>
